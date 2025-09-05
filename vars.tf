@@ -25,11 +25,6 @@ variable "vm_count" {
   default = 3
 }
 
-variable "vm_image_id" {
-  type    = string
-  default = "64693a28-e7bf-4056-a11f-ea1d394d01a4"
-}
-
 variable "vm_flavor_id" {
   type    = string
   default = "1312"
