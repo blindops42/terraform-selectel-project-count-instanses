@@ -1,3 +1,13 @@
+data "openstack_images_image_v2" "ubuntu" {
+  name        = "Ubuntu 24.04 LTS 64-bit"
+  most_recent = true
+  visibility  = "public"
+
+  properties = {
+    key = "value"
+  }
+}
+
 resource "openstack_compute_keypair_v2" "keypair" {
   name       = var.keypair_name
   public_key = file(var.public_key_path)
