@@ -1,6 +1,5 @@
 resource "openstack_networking_network_v2" "network_1" {  # Без _1?
   name = var.network_name
-  #admin_state_up = "true" # забыл что это
 }
 
 resource "openstack_networking_subnet_v2" "subnet_1" {

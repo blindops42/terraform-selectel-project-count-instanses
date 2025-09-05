@@ -1,9 +1,3 @@
-variable "ignore_resize_confirmation" {
-  type    = bool
-  default = true
-}
-
-
 # INSTANSES
 
 variable "keypair_name" {
