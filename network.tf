@@ -1,13 +1,12 @@
-
-resource "openstack_networking_network_v2" "network_1" {
-  name           = "private-network"
-  #admin_state_up = "true"
+resource "openstack_networking_network_v2" "network_1" {  # Без _1?
+  name = var.network_name
+  #admin_state_up = "true" # забыл что это
 }
 
 resource "openstack_networking_subnet_v2" "subnet_1" {
-  name       = "private-subnet"
+  name       = var.subnet_name
   network_id = openstack_networking_network_v2.network_1.id
-  cidr       = "192.168.199.0/24"
+  cidr       = var.subnet_cidr
 }
 
 data "openstack_networking_network_v2" "external_network_1" {
@@ -15,7 +14,7 @@ data "openstack_networking_network_v2" "external_network_1" {
 }
 
 resource "openstack_networking_router_v2" "router_1" {
-  name                = "router"
+  name                = var.router_name
   external_network_id = data.openstack_networking_network_v2.external_network_1.id
 }
 
@@ -25,8 +24,8 @@ resource "openstack_networking_router_interface_v2" "router_interface_1" {
 }
 
 resource "openstack_networking_port_v2" "port" {
-  name       = "port"
-  count      = 3
+  name       = var.port_name
+  count      = var.vm_count
   network_id = openstack_networking_network_v2.network_1.id
 
   fixed_ip {
