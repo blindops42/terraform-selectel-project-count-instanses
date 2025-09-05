@@ -1,6 +1,6 @@
 output "ansible_inventory_file" {
   value = join("\n", [
     for idx, fip in openstack_networking_floatingip_v2.floatingip :
-    "server-${idx + 1} ansible_host=${fip.address} ansible_user=ubuntu"
+    "server-${idx + 1} ansible_host=${fip.address} ansible_user=root"
   ])
 }
