@@ -8,10 +8,13 @@ data "openstack_images_image_v2" "ubuntu" {
   }
 }
 
-resource "openstack_compute_keypair_v2" "keypair" {
-  name       = var.keypair_name
-  public_key = file(var.public_key_path)
-  user_id    = var.user_id
+#resource "openstack_compute_keypair_v2" "keypair" {
+#  name       = var.keypair_name
+#  public_key = file(var.public_key_path)
+#  user_id    = var.user_id
+#}
+data "openstack_compute_keypair_v2" "keypair" {
+  name = var.keypair_name  # имя ключа, который уже есть в облаке
 }
 
 resource "openstack_compute_instance_v2" "vm" {
@@ -19,7 +22,7 @@ resource "openstack_compute_instance_v2" "vm" {
   count             = var.vm_count
   image_id          = data.openstack_images_image_v2.ubuntu.id
   flavor_id         = var.vm_flavor_id
-  key_pair          = openstack_compute_keypair_v2.keypair.name
+  key_pair          = data.openstack_compute_keypair_v2.keypair.name
   availability_zone = var.availability_zone
   network {
     port = openstack_networking_port_v2.port[count.index].id
