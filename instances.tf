@@ -31,10 +31,6 @@ resource "openstack_compute_instance_v2" "vm" {
   network {
     port = openstack_networking_port_v2.port[count.index].id
   }
-#  connection {
-#    user        = "ubuntu"
-#    private_key = "publickey"
-#  }
   lifecycle {
     ignore_changes = [image_id]
   }
