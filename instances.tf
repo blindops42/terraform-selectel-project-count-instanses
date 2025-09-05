@@ -22,8 +22,8 @@ data "openstack_compute_keypair_v2" "keypair" {
 }
 
 resource "openstack_compute_instance_v2" "vm" {
-  name              = var.vm_name
   count             = var.vm_count
+  name              = "${var.vm_name}-${count.index + 1}"
   image_id          = data.openstack_images_image_v2.ubuntu.id
   flavor_id         = var.vm_flavor_id
   key_pair          = data.openstack_compute_keypair_v2.keypair.name #data.

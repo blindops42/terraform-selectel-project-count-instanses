@@ -17,7 +17,7 @@ variable "user_id" {
 
 variable "vm_name" {
   type    = string
-  default = "vm"
+  default = "selectel"
 }
 
 variable "vm_count" {
