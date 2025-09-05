@@ -26,15 +26,15 @@ resource "openstack_compute_instance_v2" "vm" {
   count             = var.vm_count
   image_id          = data.openstack_images_image_v2.ubuntu.id
   flavor_id         = var.vm_flavor_id
-#  key_pair          = data.openstack_compute_keypair_v2.keypair.name #data.
+  key_pair          = data.openstack_compute_keypair_v2.keypair.name #data.
   availability_zone = var.availability_zone
   network {
     port = openstack_networking_port_v2.port[count.index].id
   }
-  connection {
-    user        = "ubuntu"
-    private_key = "publickey"
-  }
+#  connection {
+#    user        = "ubuntu"
+#    private_key = "publickey"
+#  }
   lifecycle {
     ignore_changes = [image_id]
   }
