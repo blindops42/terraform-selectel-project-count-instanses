@@ -1,4 +1,4 @@
-resource "openstack_networking_network_v2" "network_1" {  # Без _1?
+resource "openstack_networking_network_v2" "network_1" { # Без _1?
   name = var.network_name
 }
 

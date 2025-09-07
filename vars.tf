@@ -87,7 +87,7 @@ variable "user_name" {
 }
 
 variable "selectel_password" {
-  type    = string
+  type = string
 }
 
 variable "region" {
